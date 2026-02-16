@@ -1,0 +1,59 @@
+<Style>
+    header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        width: 100%;
+        padding: 20px;
+        background: rgb(101, 101, 241);
+        position: fixed;
+        z-index: 100;
+    }
+
+    header nav ul {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-content: baseline;
+        gap: 30px;
+        list-style: none;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+        font-size: 20px;
+        padding: 10px;
+        background: rgb(27, 217, 217);
+        border-radius: 5px;
+        transition: all .6s ease-in-out;
+    }
+
+    a:hover {
+        background: rgb(128, 241, 241);
+        transition: all .6s ease-in-out;
+    }
+
+    h1 {
+        font-size: 60px;
+        font-family: Edwardian Script ITC;
+        font-weight: 100;
+        line-height: 1;
+        margin: 0;
+    }
+    @media sceen and (max-width : 500px){
+        header{
+            flex-direction: column;
+        }
+    }
+</Style>
+<header>
+    <h1>Les dérnières nouvelles</h1>
+    <nav>
+        <ul>
+            <li><a href="/">Acceuil</a></li>
+            <li><a href="/apropos">A propos</a></li>
+        </ul>
+    </nav>
+</header>

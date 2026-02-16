@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erreur</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            width: 100%;
+            
+        }
+        .main{
+            margin: 0 auto;
+            max-width: 700px;
+            width: 95%;
+            transform: translateY(130px);
+        }
+          @media screen and (max_width : 500px){
+            .main{
+                transform: translateY(200px);
+            }
+        }
+        .main p,h2{
+            margin-top: 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <%- include('./composants/header') %>
+ <div class="main">
+        <section>
+            <h2>404 page introuvable</h2>
+            <p>Vous avez valide un mauvais url</p>
+        </section>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceuil</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <style>
+        :root {
+            --color: red;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: rgb(0, 0, 0);
+        }
+
+        .main_div {
+            width: 40%;
+            background: #ffffff1a;
+            transform: translateY(130px);
+            width: 95%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 10px;
+            border-radius: 10px;
+            background: #1228ee2e;
+        }
+          @media screen and (max_width : 500px){
+            .main_div{
+                transform: translateY(200px);
+            }
+        }
+
+        .nous {
+            text-align: center;
+        }
+
+        #titre,
+        #description {
+            outline: none;
+            border: #7dacb32e;
+            border-radius: 5px;
+            position: relative;
+            padding: 15px;
+            font-size: 15px;
+            width: 70%;
+        }
+
+        #envoyer {
+            width: 100px;
+            background: blue;
+            border-radius: 5px;
+            padding: 10px;
+            border: none;
+            font-weight: bold;
+            transition: all .6s ease-in-out;
+            cursor: pointer;
+            display: flex;
+            justify-items: right;
+            align-items: end;
+        }
+
+        #envoyer:hover {
+            background: rgb(0, 145, 255);
+            transition: all .6s ease-in-out;
+        }
+
+        .click {
+            transform: translateY(-15px);
+            color: rgb(255, 0, 0);
+            z-index: 10;
+            transition: all .4s;
+            padding: 1px;
+            background: #c4bbbb7b;
+            border-radius: 5px;
+            font-size: bold;
+
+        }
+
+        .input {
+            border-color: rgba(83, 83, 233, 0.598);
+            transition: all .4s;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            line-height: 2;
+            gap: 20px;
+        }
+
+        
+        #suppr {
+            background: red;
+            margin-bottom: 5px;
+        }
+
+        #modif {
+            background: black;
+        }
+
+        .notes ul h3 {
+            color: rgb(55, 73, 126);
+            margin: 0;
+            border-bottom: #0008ff dotted 2px;
+        }
+
+        .notes ul{
+            list-style: none;
+            display: grid;
+        }
+        .notes ul li{
+            display: grid;
+            padding: 10px;
+            border-left: 5px solid #0008ff;
+            margin-bottom: 10px;
+            border-radius: 5px 0 0 5px;
+            background: #ccc;
+        }
+        .notes ul li:nth-child(odd){
+            background: #4f4646;
+        }
+        #suppr,
+        #modif {
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            display: block;
+            width: 150px;
+        }
+    </style>
+
+    <%- include('./composants/header') %>
+    
+    <div class="main_div">
+            <section>
+                <form action="/note" method="post">
+                    <input type="hidden" name="id" id="id">
+                    <input type="text" name="titre" id="titre" required placeholder="Entrer le titre de l'annonce">
+                    <textarea name="description" id="description" required rows="4"
+                        placeholder="Taper ici le contenu de l'annoce"></textarea>
+                    <input type="submit" value="Enregistrer" id="envoyer">
+                </form>
+                <hr>
+                <hr>
+            </section>
+            <section class="notes">
+                <h2 class="nous">Liste des notes</h2>
+
+                <ul id="ul_notes">
+
+                    <% for(i=0; i<resultat.length; i++){ %>
+                        <li>
+                            <h3>
+                                <%= resultat[i].titre %>
+                            </h3>
+                            <p>
+                                <%= resultat[i].descr%>
+                            </p>
+                            <input type="button" id="suppr" value="Supprimer"
+                                onclick="supprimer('<%= resultat[i].id %>')">
+                            <input type="button" id="modif" value="Modifier"
+                                onclick="remplirDonnes('<%= resultat[i].id%>', '<%= resultat[i].titre %>', '<%=resultat[i].descr %>')">
+                        </li>
+                    <% }%>
+                </ul>
+            </section>
+        </div>
+
+        <script>
+            function remplirDonnes(id, titre, descr) {
+                document.getElementById('id').value = id;
+                document.getElementById('titre').value = titre;
+                document.getElementById('description').value = descr;
+            }
+
+            function supprimer(id) {
+                let pointFinal = "note/" + id
+                fetch(pointFinal, { method: 'DELETE' }
+                ).then((response) => response.json()
+                ).then((donnees) => window.location.href = donnees.routeRacine
+                ).catch((erreur) => console.log(erreur))
+            }
+
+        </script>
+
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connetion</title>
+    <style>
+        body {
+            margin: 0;
+            box-sizing: border-box;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #03033e;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .welcome{
+            color: white;
+            margin: 0;
+        }
+        form {
+            display: grid;
+            justify-items: end;
+            gap: 20px;
+            padding: 50px 25px 50px 10px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            transition: all 1s;
+            box-shadow: 0 0 7px rgb(138, 129, 129);
+            position: relative;
+        }
+
+        form:hover {
+            box-shadow: 0 0 15px rgb(255, 255, 255);
+            transition: all 1s;
+        }
+
+        form>input {
+            border: 0;
+            outline: none;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        #nom,
+        #password {
+            width: 90%;
+        }
+
+        form>a{
+            background: linear-gradient(90deg, rgb(0, 255, 195), rgb(203, 255, 243));
+            font-weight: bold;
+            font-size: 16px;
+            transition: all .6s;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 5px;
+            color: rgb(0, 0, 0);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .hidde{
+            pointer-events: none;
+            user-select: none;
+            color: #3333367e;
+        }
+
+        form>a:hover {
+            background: linear-gradient(90deg, rgb(76, 243, 204), rgb(0, 255, 195));
+            transition: all .6s;
+            box-shadow: #8989cb 0 0 10px;
+        }
+
+        form>input::placeholder {
+            font-size: 16px;
+            color: gray;
+            font-style: italic;
+            font-family: monospace, sans-serif, arial;
+        }
+        .level1{
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 10px;
+        }
+        .level2{
+            background: linear-gradient(90deg,rgb(98, 243, 199),rgb(81, 147, 194),rgb(48, 141, 248));
+            height: 6px;
+            width: 1%;
+            transform: translateY(2px);
+            border-radius: 10px;
+            transition:  width 2s linear;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="welcome">
+        Bienvenue sur la page de connection
+    </h1>
+    <form action="">
+        <div class="level1">
+            <div class="level2"></div>
+        </div>
+        <input type="text" name="nom" id="nom" required placeholder="Entrer votre nom">
+        <input type="password" name="password" id="password" required placeholder="Entrer votre mot de passe">
+        <a href="" class="hidde">Se connecter</a>
+    </form>
+    <script>
+        const inputs = document.querySelectorAll('input')
+        const nom = document.querySelector('#nom')
+        const password = document.querySelector('#password')
+        console.log(inputs);
+        inputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                const valid1 = true;
+                const valid2 = true;
+                if (e.target.id === "nom" && e.target.value.trim().length <4) {
+                    console.log("non");
+                    valid1 = false;
+                } else {
+                    valid1 = true; 
+                    console.log("bon oui");
+                    
+                }
+                if (e.target.id ==="password" && e.target.value.trim() != 1234) {
+                    valid2 = false;
+                    console.log("non encore");
+                    
+                } else {
+                    valid2 = true;
+                    console.log("oui alors");
+                    
+                }
+            })
+        });        
+    </script>
+</body>
+
+</html>
