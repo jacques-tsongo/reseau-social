@@ -6,7 +6,34 @@
     <title>Login</title>
 </head>
 <body>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: rgba(255, 255, 255, 0.808);
+        }
+        body{
+            background: #04174196;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+        }
+        .loginPage{
+            background: #000000;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 500px;
+            width: 96%;
+            margin: 0 auto;
+        }
+    </style>
     <div class="loginPage">
+        <h2>Connectez-vous à l'application !</h2>
         <form action="/" method="post">
             <label for="nom">Entrer votre nom utilisateur</label>
             <input type="text" name="nom" id="nom" title="votre nom" placeholder="Ex : Jacques tsongo">
