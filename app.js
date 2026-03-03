@@ -99,6 +99,9 @@ app.use(notesRoutes);
 //la connection à la page a proopos
 
 
+app.get('/', (req, res) => {
+    res.status(200).render('login')
+})
 
  app.get('/apropos', (req,res) =>{
      res.status(200).render('apropos')
