@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+        }
+        .signingPage{
+            background: #0000008f;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 500px;
+            width: 96%;
+            margin: 0 auto;
+        }
+        .signingPage h2{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .signingPage>form{
+            display: flex;
+            flex-direction: column;
+            width: 80%;
+            justify-content: center;
+            padding: 10px;
+            gap: 15px;
+            margin: 0 auto;
+        }
+        .signingPage input{
+            padding: 10px 5px;
+            outline: none;
+            border-radius: 5px;
+            border: none;
+        }
+        .send{
+            background: blue;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+    <div class="signingPage">
+        <h2>Connectez-vous à l'application !</h2>
+        <form action="/" method="post">
+            <label for="nom">Entrer votre nom utilisateur</label>
+            <input type="text" name="nom" id="nom" title="votre nom" placeholder="Ex : Jacques tsongo">
+            <label for="password">Entrer votre mot de pass utilisateur</label>
+            <input type="password" name="password" id="password">
+            <input type="submit" class="send" value="Créer un compte">
+        </form>
+    </div>
+
+    <script>
+        const envoyer = document.querySelector('.send').setAttribute("disab")
+        document.querySelector('form').addEventListener('submit', (e) => {
+            // e.preventDefault()
+            document.getElementById('nom').value = "";            
+            document.getElementById('password').value = "";            
+        })
+    </script>
+</body>
+</html>
