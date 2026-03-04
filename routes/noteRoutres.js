@@ -63,9 +63,7 @@ router.post('/', async (req, res) => {
                         })
                     }
                     else{
-                        const infos = 'Les identifiants que vous voulez entrer existent déjà, trouez d\'autres'
-                        res.status(300).redirect('/', { infos });
-                        console.log(infos)
+                        res.status(300).redirect('/');
                     }
                 }
             })
