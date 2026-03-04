@@ -29,24 +29,44 @@ router.get('/news', async (req, res) => {
 
 //confiuration de la route d'jout des utilisateurs
 
-router.post('/', (req, res) => {
-    let { nom } = req.body;
-    let { pass } = req.body;
-    console.log(nom,pass);
-    
-    req.getConnection((erreur, connection) => {
-        if (erreur) {
+router.post('/', async (req, res) => {
+    let { nom, password } = req.body;
+    await req.getConnection((erreur,connection) => {
+        if(erreur){
             console.log(erreur);
-            res.status(500).render('erreur', { erreur });
+            res.status(300).render('erreur', { erreur });
         }
-        else {
-            connection.query('insert into users(nom,motdepass) values(?,?)', [nom, pass], (erreur, result) => {
-                if (erreur) {
+        else{
+            connection.query('select * from users where nom = ? and motdepass = ? ',[nom,password],(erreur,result) => {
+                if(erreur){
                     console.log(erreur);
-                    res.status(500).render('erreur', { erreur })
+                    res.status(300).render('erreur', { erreur });
                 }
-                else {
-                    res.status(300).redirect('/news');
+                else{
+                    if(result.length < 1){
+                        req.getConnection((erreur, connection) => {
+                            if (erreur) {
+                                console.log(erreur);
+                                res.status(500).render('erreur', { erreur });
+                            }
+                            else {
+                                connection.query('insert into users(nom,motdepass) values(?,?)', [nom, password], (erreur, result) => {
+                                    if (erreur) {
+                                        console.log(erreur);
+                                        res.status(500).render('erreur', { erreur })
+                                    }
+                                    else {
+                                        res.status(300).redirect('/news');
+                                    }
+                                })
+                            }
+                        })
+                    }
+                    else{
+                        const infos = 'Les identifiants que vous voulez entrer existent déjà, trouez d\'autres'
+                        res.status(300).redirect('/', { infos });
+                        console.log(infos)
+                    }
                 }
             })
         }
