@@ -12,10 +12,8 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: rgba(255, 255, 255, 0.808);
         }
         body{
-            background: #04174196;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -24,12 +22,38 @@
             height: 100vh;
         }
         .loginPage{
-            background: #000000;
+            background: #0000008f;
             padding: 20px;
             border-radius: 5px;
             max-width: 500px;
             width: 96%;
             margin: 0 auto;
+        }
+        .loginPage h2{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .loginPage>form{
+            display: flex;
+            flex-direction: column;
+            width: 80%;
+            justify-content: center;
+            padding: 10px;
+            gap: 15px;
+            margin: 0 auto;
+        }
+        .loginPage input{
+            padding: 10px 5px;
+            outline: none;
+            border-radius: 5px;
+            border: none;
+        }
+        .send{
+            background: blue;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
         }
     </style>
     <div class="loginPage">
@@ -39,8 +63,18 @@
             <input type="text" name="nom" id="nom" title="votre nom" placeholder="Ex : Jacques tsongo">
             <label for="password">Entrer votre mot de pass utilisateur</label>
             <input type="password" name="password" id="password">
-            <input type="submit" value="Créer un compte">
+            <input type="submit" class="send" value="Créer un compte">
+            <% if(infos)
         </form>
     </div>
+
+    <script>
+        const envoyer = document.querySelector('.send').setAttribute("disab")
+        document.querySelector('form').addEventListener('submit', (e) => {
+            // e.preventDefault()
+            document.getElementById('nom').value = "";            
+            document.getElementById('password').value = "";            
+        })
+    </script>
 </body>
 </html>
