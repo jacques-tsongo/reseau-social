@@ -58,12 +58,16 @@
     </style>
     <div class="signingPage">
         <h2>Connectez-vous à l'application !</h2>
-        <form action="/" method="post">
+        <form action="/sign" method="post">
             <label for="nom">Entrer votre nom utilisateur</label>
-            <input type="text" name="nom" id="nom" title="votre nom" placeholder="Ex : Jacques tsongo">
+            <input type="text" name="nom" id="nom" title="votre nom">
             <label for="password">Entrer votre mot de pass utilisateur</label>
-            <input type="password" name="password" id="password">
-            <input type="submit" class="send" value="Créer un compte">
+            <input type="password" name="password" id="password" title="Mot de pass">
+            <input type="submit" class="send" value="Se connecter">
+            <p>
+                N'avez-vous un compte ?  
+                <a href="/">Créer un compte</a>
+            </p>
         </form>
     </div>
 
