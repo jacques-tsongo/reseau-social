@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Sign Up</title>
 </head>
 <body>
     <style>
@@ -64,17 +64,10 @@
             <label for="password">Entrer votre mot de pass utilisateur</label>
             <input type="password" name="password" id="password">
             <input type="submit" class="send" value="Créer un compte">
-            <% if(infos)
+            <p>    
+                <a href="/sign">Se connecter</a>
+            </p>
         </form>
     </div>
-
-    <script>
-        const envoyer = document.querySelector('.send').setAttribute("disab")
-        document.querySelector('form').addEventListener('submit', (e) => {
-            // e.preventDefault()
-            document.getElementById('nom').value = "";            
-            document.getElementById('password').value = "";            
-        })
-    </script>
 </body>
 </html>
