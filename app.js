@@ -28,83 +28,19 @@ app.set('views', 'IHM');
 app.use(notesRoutes);
 
 
-
-// app.get('/', (req,res) =>{
-
-//     req.getConnection((erreur,connection) =>{
-//         if (erreur) {
-//             console.log(erreur);
-//         }
-//         else{
-//             connection.query('SELECT * FROM note', [], (erreur, resultat) =>{
-//                 if (erreur) {
-//                     console.log(erreur);
-//                 } else {
-//                     res.status(200).render("index", { resultat });
-//                 }
-//             })
-//         }
-//     })
-// })
-
-// app.post("/note", (req,res) =>{
-// let id = req.body.id == "" ? null : req.body.id;
-// let titre = req.body.titre;
-// let description = req.body.description;
-
-// let reqsql = id ==null ? 'INSERT INTO note( id, titre, descr) VALUES(?, ?, ?)' 
-//     : 'UPDATE note SET titre = ?, descr = ? WHERE id = ?';
-
-//     let donnes = id == null ? [null, titre, description] : [titre, description, id]
- 
-//  req.getConnection((erreur,connection) =>{
-//         if (erreur) {
-//             console.log(erreur);
-//         }
-//         else{
-//             connection.query(reqsql, donnes, (erreur, resultat) =>{
-//                 if (erreur) {
-//                     console.log(erreur);
-//                 } else {
-//                     res.status(300).redirect("/")
-//                 }
-//             })
-//         }
-//     })
-
-// })
-
-// app.delete("/note/:id", (req,res) => {
-//     let id = req.params.id;
-//     req.getConnection((erreur, connection) =>{
-//         if(erreur){
-//             console.log(erreur);
-//         }
-//         else{
-//             connection.query("DELETE FROM note WHERE id = ?", [id], (erreur, resultat) =>{
-//                 if (erreur) {
-//                     console.log(erreur);
-//                 } else {
-//                     res.status(200).json({routeRacine : "/"});
-//                 }
-//             })
-//         }
-//     })
-// })
-
-//la connection à la page admin
-// app.get('/admin', (req, res) => {
-//     res.status(200).render('admin')
-// })
-//la connection à la page a proopos
-
-
+// la route principale pour la creation du compte
 app.get('/', (req, res) => {
     res.status(200).render('login')
 })
 
+// la route pour la connexion
+app.get('/sign', (req,res) => {
+    res.status(200).render('connection');
+})
+
+// la route pour la page apropos
  app.get('/apropos', (req,res) =>{
-     res.status(200).render('apropos')
+    res.status(200).render('apropos')
  })
 //dans le cas où la page n'a pas été trouvée on envoie celle-ci
 app.use((req,res) =>{
