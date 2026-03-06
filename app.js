@@ -42,7 +42,13 @@ app.get('/sign', (req,res) => {
  app.get('/apropos', (req,res) =>{
     res.status(200).render('apropos')
  })
-//dans le cas où la page n'a pas été trouvée on envoie celle-ci
+
+ // la route pour la page apropos
+  app.get('/news', (req,res) =>{
+     res.status(200).render('index', { message : null})
+  })
+
+ //dans le cas où la page n'a pas été trouvée on envoie celle-ci
 app.use((req,res) =>{
     res.status(404).render('pageIntrouvable')
 })
