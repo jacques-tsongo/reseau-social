@@ -56,7 +56,7 @@ router.post('/', async (req, res) => {
                                         res.status(500).render('erreur', { erreur })
                                     }
                                     else {
-                                        res.status(300).redirect('/news');
+                                        res.status(200).render('index', { nom }); // envoi de la page et nom de user a la d'accueil apres la creation du compte 
                                     }
                                 })
                             }
@@ -64,7 +64,7 @@ router.post('/', async (req, res) => {
                     }
                     else{
                         console.log(erreur);
-                        
+                        // si le nom d'utilisateur existe deja on affiche un message d'erreur
                         res.status(200).render('login', { message : "Ce nom d'utilisateur existe déjà, essayez un autre nom d'utilisateur" })   
                     }
                 }
@@ -72,6 +72,31 @@ router.post('/', async (req, res) => {
         }
     })
 })
+// la route pour la connexion a l'application
+router.post('/sign', (req,res) => {
+    const { nom,password } = req.body;
+    req.getConnection((erreur,connection) => {
+        if(erreur){
+            res.status(400).render('erreur', { erreur })
+        }
+        else{
+            connection.query('select * from users where nom = ? and motdepass = ?',[nom,password], (erreur,result) =>{
+                if(erreur){
+                    res.status(400).render('erreur', { erreur })
+                }
+                else{
+                    if(result.length <= 0){
+                        res.status(400).render('erreur', { message : 'Le compte n\'est pas retrouvé, vérifier bien les identifiants' });
+                    }
+                    else{
+                        res.status(200).render('index', { nom })
+                    }
+                }
+            })
+        }
+    })
+})
+
 
 router.post("/notes", (req, res) => {
     let id = req.body.id == "" ? null : req.body.id;
