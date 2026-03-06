@@ -43,7 +43,7 @@ router.post('/', async (req, res) => {
                     res.status(300).render('erreur', { erreur });
                 }
                 else{
-                    if(result.length < 1){
+                    if(result.length != 1){
                         req.getConnection((erreur, connection) => {
                             if (erreur) {
                                 console.log(erreur);
@@ -63,7 +63,9 @@ router.post('/', async (req, res) => {
                         })
                     }
                     else{
-                        res.status(300).redirect('/');
+                        console.log(erreur);
+                        
+                        res.status(200).render('login', { message : "Ce nom d'utilisateur existe déjà, essayez un autre nom d'utilisateur" })   
                     }
                 }
             })
