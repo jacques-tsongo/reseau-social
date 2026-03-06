@@ -30,7 +30,7 @@ app.use(notesRoutes);
 
 // la route principale pour la creation du compte
 app.get('/', (req, res) => {
-    res.status(200).render('login')
+    res.status(200).render('login', { message : null });
 })
 
 // la route pour la connexion
