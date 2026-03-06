@@ -9,9 +9,12 @@
   "author": "jacques john",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "express-myconnection": "^1.0.4",
+    "express-session": "^1.19.0",
+    "multer": "^2.1.1",
     "mysql": "^2.18.1"
   }
 }

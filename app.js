@@ -44,9 +44,9 @@ app.get('/sign', (req,res) => {
  })
 
  // la route pour la page apropos
-  app.get('/news', (req,res) =>{
-     res.status(200).render('index', { message : null})
-  })
+//   app.get('/news', (req,res) =>{
+//      res.status(200).render('index', { message : null})
+//   })
 
  //dans le cas où la page n'a pas été trouvée on envoie celle-ci
 app.use((req,res) =>{
