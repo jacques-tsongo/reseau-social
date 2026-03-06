@@ -32,6 +32,8 @@
             max-width: 500px;
             width: 96%;
             margin: 0 auto;
+            background: #3b45491c;
+            box-shadow: 0 0 15px #0000008f;
         }
 
         .loginPage h2 {
@@ -49,37 +51,52 @@
             margin: 0 auto;
         }
 
-        .loginPage input {
+        .loginPage form label {
+            font-weight: bold;
+        }
+        #nom, #password{
             padding: 10px 5px;
             outline: none;
             border-radius: 5px;
             border: none;
+            border-bottom: 4px solid #ffffff;
+        }
+
+        #nom:hover {
+            border-bottom: 4px solid #060f6383;
+        }
+
+        #password:hover {
+            border-bottom: 4px solid #060f6383;
         }
 
         .send {
             background: blue;
             font-weight: bold;
+            border-radius: 5px;
             color: white;
             font-size: 18px;
             cursor: pointer;
+            border: none;
+            padding: 10px 5px;
         }
     </style>
     <div class="loginPage">
         <h2>Créez un compte utilisateur !</h2>
         <form action="/" method="post">
             <label for="nom">Entrer votre nom utilisateur</label>
-            <input type="text" name="nom" id="nom" title="votre nom" placeholder="Ex : Jacques tsongo">
+            <input type="text" name="nom" id="nom" title="votre nom" placeholder="Ex : Jacques tsongo" required>
             <label for="password">Entrer votre mot de pass utilisateur</label>
-            <input type="password" name="password" id="password">
+            <input type="password" name="password" id="password" required>
             <input type="submit" class="send" value="Créer un compte">
             <p>
                 <a href="/sign">Se connecter</a>
             </p>
             <% if(message){ %>
-                <p style="color:red">
+                <p style="color:rgb(202, 59, 59)">
                     <%= message %>
                 </p>
-            <% } %>
+                <% } %>
         </form>
     </div>
 </body>
