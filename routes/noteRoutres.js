@@ -27,6 +27,7 @@ router.get('/news', async (req, res) => {
     })
 })
 
+
 //confiuration de la route d'jout des utilisateurs
 
 router.post('/', async (req, res) => {
